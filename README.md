@@ -2,7 +2,7 @@
 
 **Endeavor: Retro-C**  
 **Repository: \<[http://source.retro-c.net/util.stdc.rfcptool](http://source.retro-c.net/util.stdc.rfcptool)\>**  
-**Version: 1.0!1 (alpha, dev)**  
+**Version: 1.0!1 (dev)**  
 **Environments: C90 [ C99 ]**  
 **Compliance: Retro-Frame 1.0**  
 **License: MIT (see `LICENSE`)**  
