@@ -1,13 +1,13 @@
 # Retro-Frame Codepage Tool
 
 **Endeavor: Retro-C**  
-**Repository: \<[http://source.retro-c.net/util.stdc.rfcptool](http://source.retro-c.net/util.stdc.rfcptool)\>**  
-**Version: 1.0!1 (alpha, dev)**  
+**Repository: \<[http://source.retro-c.net/util.rfcptool.stdc](http://source.retro-c.net/util.rfcptool.stdc)\>**  
+**Version: 1.0!1 (beta)**  
 **Environments: C90 [ C99 ]**  
-**Compliance: Retro-Frame 1.0**  
+**Compliance: Retro-Frame 1.1**  
 **License: MIT (see `LICENSE`)**  
 
-Copyright (c) 2026 Ingo Boehmer \<ingo@retro-leisure.net\>
+Copyright (c) 2026-2027 Ingo Boehmer \<ingo@retro-leisure.net\>
 
 All product names, logos, and brands are property of their respective owners.
 
@@ -18,9 +18,11 @@ All product names, logos, and brands are property of their respective owners.
 
 2. How to build an executable from the source
 
-3. Usage
+3. Optional compile macros
 
-4. References
+4. Usage
+
+5. References
 
 
 ## 1. Overview
@@ -46,24 +48,33 @@ Development of the software is subject to Retro-C and complies to the
 The build of an executable from the source requires control files (e.g. build,
 project and/or configuration files) depending on your development environment.
 
-You may, of course, create your own control files and include the source files
-from `src/` in order to build an executable. However, there are some control
-files for selected development environments provided in `build/`.
+You may, of course, create your own control files and include the source file
+from `/src/` in order to build an executable. However, there are some control
+files for selected development environments provided in `/build/`.
 
-### GCC / make
+### GCC / GNU make
 
-If you have the GNU Compiler Collection (GCC) and a make utility installed,
-change to the directory `build/gcc/` and run the make utility (e.g. by `make`
-or a similar command) in order to process the file `build/gcc/Makefile`.
+If you have the GNU Compiler Collection (GCC) and the GNU make utility
+installed, change to the directory `/build/gcc/` and run the make utility (i.e.
+by typing `make`) in order to process the file `/build/gcc/Makefile`.
 
-The executable is created and stored in `build/gcc/bin` while temporary object
-files are stored in `build/gcc/tmp`.
+The following targets may be passed as an argument to `make`:
+
+* `debug` will build a debug version stored in `/build/gcc/debug/`.
+
+* `release` will build a release version stored in `/build/gcc/release/`.
+
+* `clean` will delete all existing build files.
+
+If no explicit targets are specified, both, the debug and the release version,
+will be built.
 
 ### Visual Studio
 
 If you have Visual Studio installed, you may simply open one of the provided
-solution files (`build/Visual Studio <version>/rfcptool.sln`). Each solution
-file is implicitly linked to a Visual Studio project file (`rfcptool.vcxproj`).
+solution files (`/build/Visual Studio <version>/rfcptool.sln` respectively
+`/build/Visual Studio <version>/rfcptool.slnx`). Each solution file is
+implicitly linked to a Visual Studio project file (`rfcptool.vcxproj`).
 Unfortunately, this file depends on two local prerequisites:
 
 * Windows SDK and
@@ -76,15 +87,47 @@ The project files provided match to specific Visual Studio versions (i.e. by
 having the respective platform toolset versions configured). Choose the folder
 of the Visual Studio version you are using.
 
-If the Windows SDK version does not match, the build will fail with the
+If the Windows SDK version does not match, the build may fail with the
 following error: "The Windows SDK version x.y was not found. [...]". In this
 case, you may change the SDK version by right-clicking on the solution
 respective project name (i.e. `rfcptool`) and then selecting "Retarget
 solution" ("SDK-Version neu ausrichten" in German). You may choose any target
 platform version which is offered.
 
+### Visual Studio / Visual C++ 6
 
-## 3. Usage
+If you are using Visual Studio 6 respectively Visual C++ 6, you may open the
+workspace file `/build/Visual Studio 6/rfcptool.dsw`.
+
+### Turbo C
+
+If you have the Borland Turbo C compiler installed, make sure that `TCC.EXE`
+and `TLINK.EXE` are located in the same directory, that all include files are
+located in the sub-directory `INCLUDE/`, that all library files are located in
+the sub-directory `LIB/` and that the startup code file C0H.OBJ is located
+either in the directory itself or the sub-directory `LIB/` (this should always
+be given after installation).
+
+Change to the directory `/build/TC/` and run the batch file `BUILD.BAT` passing
+the Turbo C directory (see above) as the one and only argument (for example
+`BUILD C:\TC\`).
+
+Two executables are created: a debug version stored in `/build/TC/DEBUG/` and
+a release version stored in `/build/TC/RELEASE/`.
+
+
+## 3. Optional compile macros
+
+The following macro will be recognized at compile-time and may be used to
+control the desired output:
+
+* `RFCPTOOL_OPTION_PREFIX_SLASH` instructs to use a slash or solidus '/' rather
+  than a dash or hyphen-minus '-' as a command line option prefix.
+
+Usually, such a macro can be defined using the compiler argument `-D<macro>`.
+
+
+## 4. Usage
 
 After build, run the Retro-Frame Codepage Tool from the command line:
 
@@ -140,19 +183,19 @@ Options:
 The options are not case sensitive.
 
 
-## 4. References
+## 5. References
 
 ### Retro-Frame Codepage Specifications
 
-Retro-Frame Codepage Specifications, see
+Retro-Frame: Retro-Frame Codepage Specifications, see
 \<[http://source.retro-frame.net/cp](http://source.retro-frame.net/cp)\>.
 
 ### Retro-Frame Common Documentation
 
-Retro-Frame Common Documentation, see
+Retro-Frame: Retro-Frame Common Documentation, see
 \<[http://source.retro-frame.net/common](http://source.retro-frame.net/common)\>.
 
 ### Retro-Frame Data Format Specifications
 
-Retro-Frame Data Format Specifications, see
+Retro-Frame: Retro-Frame Data Format Specifications, see
 \<[http://source.retro-frame.net/format](http://source.retro-frame.net/format)\>.

@@ -11,14 +11,14 @@
  *
  *  Source File
  *
- *  Repository:    <http://source.retro-c.net/util.stdc.rfcptool>
+ *  Repository:    <http://source.retro-c.net/util.rfcptool.stdc>
  *  File:          /src/rfcptool_compile.c//
- *  Version:       01.00!00
+ *  Version:       01.00.00
  *  Environments:  C90
- *  Compliance:    Retro-Frame 1.0
+ *  Compliance:    Retro-Frame 1.1
  *  License:       MIT
  *
- *  Copyright (c) 2026 Ingo Boehmer <ingo@retro-leisure.net>
+ *  Copyright (c) 2026-2027 Ingo Boehmer <ingo@retro-leisure.net>
  *
  *  Permission is hereby granted, free of charge, to any person obtaining a copy
  *  of this software and associated documentation files (the "Software"), to deal
@@ -621,7 +621,7 @@ static void L_DetermineTarget(RFCPTOOL_CP_TAB *tpTab[], int count, char sTarget[
 				
 			case RFCPTOOL_TAG_TYPE_SHIFT_OUT:
 				
-				L_SetMinVer(sTarget, ((pTag[code] & RFCPTOOL_TAG_MASK_VALUE) <= 1) ? '2' : '3', '0');
+				L_SetMinVer(sTarget, (char)(((pTag[code] & RFCPTOOL_TAG_MASK_VALUE) <= 1) ? '2' : '3'), '0');
 				break;
 				
 			case RFCPTOOL_TAG_TYPE_PREDEFINED:
