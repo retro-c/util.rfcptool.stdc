@@ -11,14 +11,14 @@
  *
  *  Source File
  *
- *  Repository:    <http://source.retro-c.net/util.stdc.rfcptool>
+ *  Repository:    <http://source.retro-c.net/util.rfcptool.stdc>
  *  File:          /src/rfcptool_verify.c//
- *  Version:       01.00!00
+ *  Version:       01.00.00
  *  Environments:  C90
- *  Compliance:    Retro-Frame 1.0
+ *  Compliance:    Retro-Frame 1.1
  *  License:       MIT
  *
- *  Copyright (c) 2026 Ingo Boehmer <ingo@retro-leisure.net>
+ *  Copyright (c) 2026-2027 Ingo Boehmer <ingo@retro-leisure.net>
  *
  *  Permission is hereby granted, free of charge, to any person obtaining a copy
  *  of this software and associated documentation files (the "Software"), to deal
@@ -315,7 +315,7 @@ static int L_VerifyCodepoint(RFCPTOOL_VERIFY_CTX *pCtx, RFCPTOOL_UINT8 *tBuf, si
 }
 
 
-static int L_ValidateInvalid(RFCPTOOL_VERIFY_CP_TAB *pTab, RFCPTOOL_UINT8 codeStart, RFCPTOOL_UINT8 codeEnd)
+static int L_ValidateInvalid(RFCPTOOL_VERIFY_CP_TAB *pTab, int codeStart, int codeEnd)
 {
 	int index;
 	int count;

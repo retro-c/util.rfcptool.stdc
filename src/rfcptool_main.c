@@ -11,14 +11,14 @@
  *
  *  Source File
  *
- *  Repository:    <http://source.retro-c.net/util.stdc.rfcptool>
+ *  Repository:    <http://source.retro-c.net/util.rfcptool.stdc>
  *  File:          /src/rfcptool_main.c//
- *  Version:       01.00!00
+ *  Version:       01.00.00
  *  Environments:  C90
- *  Compliance:    Retro-Frame 1.0
+ *  Compliance:    Retro-Frame 1.1
  *  License:       MIT
  *
- *  Copyright (c) 2026 Ingo Boehmer <ingo@retro-leisure.net>
+ *  Copyright (c) 2026-2027 Ingo Boehmer <ingo@retro-leisure.net>
  *
  *  Permission is hereby granted, free of charge, to any person obtaining a copy
  *  of this software and associated documentation files (the "Software"), to deal
@@ -52,10 +52,12 @@
 #include "rfcptool_verify.h"
 
 
-#define RFCPTOOL_COPYRIGHT                "Copyright (c) 2026 Ingo Boehmer <ingo@retro-leisure.net>"
-#define RFCPTOOL_VERSION                  "1.0!0 (alpha)"
+#define RFCPTOOL_COPYRIGHT                "Copyright (c) 2026-2027 Ingo Boehmer <ingo@retro-leisure.net>"
+#define RFCPTOOL_VERSION                  "1.0!1 (beta)"
 
-#ifndef RFCPTOOL_OPTION_PREFIX
+#if defined (RFCPTOOL_OPTION_PREFIX_SLASH)
+#define RFCPTOOL_OPTION_PREFIX            '/'
+#else
 #define RFCPTOOL_OPTION_PREFIX            '-'
 #endif
 
@@ -128,7 +130,7 @@ int main(int argc, char *argv[])
 		printf("OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n");
 		printf("SOFTWARE.\n\n");
 		
-		fprintf(stderr, "Source: <http://source.retro-c.net/util.stdc.rfcptool>\n");
+		fprintf(stderr, "Source: <http://source.retro-c.net/util.rfcptool.stdc>\n");
 		
 		if (argc == 2)
 		{
